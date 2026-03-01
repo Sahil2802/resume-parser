@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const cors = require('cors');
 const path = require('path');
-const { parsePDF, parseDOCX } = require('./parser');
+const { parsePDF, parseDOCX, calculateATSScore } = require('./parser');
 
 const app = express();
 const PORT = 3000;
@@ -46,10 +46,16 @@ app.post('/upload', upload.single('resume'), async (req, res) => {
             result = await parseDOCX(req.file.buffer);
         }
 
+
+        const atsScore = req.body.jobDescription
+            ? calculateATSScore(result.text, req.body.jobDescription)
+            : null;
+
         return res.json({
             filename: req.file.originalname,
             size: req.file.size,
             ...result,
+            atsScore
         });
     } catch (err) {
         console.error('Parsing error:', err);

@@ -17,6 +17,38 @@ function calcPercentageParsed(text) {
 }
 
 /**
+ * Calculates an ATS score based on keyword matching between resume and JD.
+ */
+function calculateATSScore(resumeText, jobDescription) {
+  if (!jobDescription || jobDescription.trim().length === 0) return 0;
+  if (!resumeText || resumeText.trim().length === 0) return 0;
+
+  const clean = (text) => {
+    return text.toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length > 2); // Filter out short words and stop words
+  };
+
+  const resumeWords = new Set(clean(resumeText));
+  const jdWords = clean(jobDescription);
+
+  // Create a set of unique JD keywords to check matches against
+  const uniqueJdKeywords = new Set(jdWords);
+  if (uniqueJdKeywords.size === 0) return 0;
+
+  let matches = 0;
+  uniqueJdKeywords.forEach(word => {
+    if (resumeWords.has(word)) {
+      matches++;
+    }
+  });
+
+  const score = Math.round((matches / uniqueJdKeywords.size) * 100);
+  return Math.min(100, score);
+}
+
+/**
  * Parse a PDF buffer and return extracted text + percentage.
  */
 async function parsePDF(buffer) {
@@ -44,4 +76,4 @@ async function parseDOCX(buffer) {
   };
 }
 
-module.exports = { parsePDF, parseDOCX };
+module.exports = { parsePDF, parseDOCX, calculateATSScore };

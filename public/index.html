@@ -51,6 +51,17 @@
         <input type="file" id="file-input" accept=".pdf,.docx" hidden />
       </div>
 
+      <!-- Job Description Input -->
+      <div class="jd-container">
+        <label for="jd-input" class="jd-label">Job Description (Optional)</label>
+        <textarea 
+          id="jd-input" 
+          class="jd-input" 
+          placeholder="Paste the job description here to get an ATS score..."
+          rows="4"
+        ></textarea>
+      </div>
+
       <!-- File Preview Bar -->
       <div class="file-bar hidden" id="file-bar">
         <svg class="file-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -84,6 +95,10 @@
         <div class="stat-card">
           <span class="stat-label">Words</span>
           <span class="stat-value" id="stat-words">—</span>
+        </div>
+        <div class="stat-card ats-stat-card">
+          <span class="stat-label">ATS Score</span>
+          <span class="stat-value" id="stat-ats">—</span>
         </div>
       </div>
 

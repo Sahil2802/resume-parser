@@ -22,6 +22,8 @@ const statChars = document.getElementById('stat-chars');
 const statWords = document.getElementById('stat-words');
 const copyBtn = document.getElementById('copy-btn');
 const newUploadBtn = document.getElementById('new-upload-btn');
+const jdInput = document.getElementById('jd-input');
+const statAts = document.getElementById('stat-ats');
 
 let selectedFile = null;
 
@@ -105,6 +107,9 @@ parseBtn.addEventListener('click', async () => {
 
     const formData = new FormData();
     formData.append('resume', selectedFile);
+    if (jdInput.value.trim()) {
+        formData.append('jobDescription', jdInput.value.trim());
+    }
 
     try {
         const res = await fetch('/upload', { method: 'POST', body: formData });
@@ -117,6 +122,7 @@ parseBtn.addEventListener('click', async () => {
         statPages.textContent = data.pages ?? '—';
         statChars.textContent = data.text.length.toLocaleString();
         statWords.textContent = data.text.split(/\s+/).filter(Boolean).length.toLocaleString();
+        statAts.textContent = data.atsScore !== null ? data.atsScore + '%' : '—';
 
         // Percentage bar – animate after short delay
         setTimeout(() => {
@@ -157,6 +163,7 @@ copyBtn.addEventListener('click', async () => {
 newUploadBtn.addEventListener('click', () => {
     selectedFile = null;
     fileInput.value = '';
+    jdInput.value = '';
     fileBar.classList.add('hidden');
     parseBtn.disabled = true;
     progressBar.style.width = '0%';
